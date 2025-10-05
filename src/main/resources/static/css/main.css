@@ -1,0 +1,146 @@
+/* Minimal custom styles for SkillHive wireframes */
+:root{
+  --brand:#2563eb;
+  --muted:#6c757d;
+  --card:#ffffff;
+  /* richer, more colorful page gradient */
+  --bg: linear-gradient(135deg,#0ea5e9 0%,#7c3aed 45%,#fb7185 100%);
+  --accent:#f59e0b;
+}
+body{background:var(--bg);font-family:system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#222;margin:0}
+.navbar{background:linear-gradient(90deg,rgba(37,99,235,0.06),rgba(245,158,11,0.03));padding:.6rem 1rem}
+.navbar-brand{font-weight:800;color:var(--brand);letter-spacing:.2px}
+.container{max-width:1000px}
+.card{background:var(--card);border-radius:10px;border:0;box-shadow:0 4px 12px rgba(16,24,40,0.06)}
+.card-body{padding:1.1rem}
+.list-group-item{background:var(--card);border-radius:8px;margin-bottom:.75rem;padding:1rem;box-shadow:0 2px 6px rgba(16,24,40,0.04)}
+.btn-primary{background:var(--brand);border-color:var(--brand);box-shadow:0 2px 6px rgba(37,99,235,0.12)}
+.btn-outline-secondary{border-color:var(--muted);color:var(--muted)}
+
+/* alignment helpers */
+.lead{color:#333}
+.section-title{margin-top:1.25rem;margin-bottom:.75rem;font-weight:700}
+
+/* Headline tuning */
+.display-5{font-size:2rem;font-weight:700;margin-bottom:.25rem;line-height:1.05}
+
+/* Card grid: make columns stretch so cards in a row align */
+/* Recent skills: centered responsive grid */
+/* recent grid: wider min width and ensure wrappers don't add extra padding */
+/* recent-skills: flex-based 3-column layout for predictable spacing */
+/* recent skills: larger 2-column layout with tighter gaps */
+#recent-skills{display:flex;flex-wrap:wrap;gap:20px;max-width:1000px;margin:0 auto;padding:10px 8px;justify-content:flex-start}
+#recent-skills > .col-md-4{box-sizing:border-box;flex:0 0 48%;max-width:48%;padding:0}
+#recent-skills .card{display:flex;flex-direction:column;height:100%;width:100%;min-height:280px}
+#recent-skills .card .card-body{flex:1;padding:1.35rem}
+
+@media(max-width:991px){
+  /* tablet and below: keep two columns if space allows */
+  #recent-skills > .col-md-4{flex:0 0 48%;max-width:48%}
+}
+@media(max-width:599px){
+  /* single column on small phones */
+  #recent-skills > .col-md-4{flex:0 0 100%;max-width:100%}
+}
+@media(min-width:1400px){
+  /* ultra-wide screens: allow three columns */
+  #recent-skills > .col-md-4{flex:0 0 32%;max-width:32%}
+}
+
+/* card hover/focus polish */
+.card{transition:transform .18s ease,box-shadow .18s ease}
+.card:hover{transform:translateY(-8px);box-shadow:0 14px 40px rgba(2,6,23,0.10)}
+
+/* button polish */
+.btn-primary{background:var(--brand);border-color:var(--brand);box-shadow:0 8px 22px rgba(37,99,235,0.14);transition:transform .12s ease}
+.btn-primary:hover{transform:translateY(-2px)}
+
+/* page utilities used on auth pages */
+.page-shell{min-height:100vh;display:flex;flex-direction:column}
+.bg-gradient{background:var(--bg)}
+
+/* translucent card with backdrop blur for modern glass effect */
+.bg-translucent{background:rgba(255,255,255,0.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,0.5)}
+
+/* large avatar used in auth card */
+.avatar-lg{width:64px;height:64px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--brand),#7c3aed);font-size:1.25rem}
+
+/* gradient button used for primary CTAs */
+.btn-gradient{background:linear-gradient(90deg,var(--brand),#7c3aed);color:#fff;border:0;box-shadow:0 10px 30px rgba(124,58,237,0.18);transition:transform .12s ease,box-shadow .12s ease}
+.btn-gradient:hover{transform:translateY(-3px);box-shadow:0 18px 48px rgba(124,58,237,0.22)}
+
+/* width helpers */
+.max-w-lg{max-width:720px}
+.rounded-xl{border-radius:14px}
+
+/* center actions card and limit width */
+.hero-row{display:flex;align-items:flex-start;gap:28px}
+.hero-row .col-md-7{flex:1}
+.hero-row .col-md-5{flex:0 0 380px;max-width:380px}
+
+/* quick actions card styling */
+.card.quick-actions{padding:14px}
+.card.quick-actions .avatar{width:64px;height:64px;line-height:64px;font-size:20px}
+.card.quick-actions .tag{margin-bottom:.45rem}
+
+/* side-panel specific styling to clean look */
+.side-panel a{display:block;color:inherit;text-decoration:none;padding:.28rem 0}
+.side-panel a:hover{text-decoration:underline}
+.side-panel .tag{display:inline-block;margin-right:.6rem}
+.side-panel .small-muted{margin-top:2px}
+
+/* slightly soften hero shadow to match side panel */
+.page-shell .bg-white\/75{box-shadow:0 8px 28px rgba(16,24,40,0.06)}
+
+/* subtle page rhythm */
+main.container{padding-top:18px;padding-bottom:32px}
+hr{border:0;border-top:1px solid rgba(16,24,40,0.06);margin:28px 0}
+
+/* avoid breaking words into single characters */
+.card-title, .card h5 {white-space:normal;word-break:break-word;hyphens:auto;overflow-wrap:break-word;font-size:1.05rem}
+.card .card-text, .card p{white-space:normal}
+
+/* recent section title spacing */
+.section-recent{margin-top:18px;margin-bottom:12px;text-align:left}
+.section-recent h3{font-size:1.4rem;margin:0 0 12px}
+
+/* hero row tweaks */
+.hero-row{gap:1rem}
+.hero-row .col-md-7{padding-right:1.5rem}
+.hero-row .col-md-5{padding-left:1.5rem}
+.hero-row .avatar{width:56px;height:56px;line-height:56px}
+
+/* For skills list page use gap spacing */
+.list-group{gap:.8rem;display:flex;flex-direction:column}
+.list-group .list-group-item{display:flex;align-items:flex-start}
+.list-group .avatar{flex:0 0 44px;margin-right:.9rem}
+
+/* make sidebar card align top */
+.card.shadow-sm{align-self:flex-start}
+
+/* badges & tags */
+.tag{display:inline-block;padding:.18rem .5rem;border-radius:999px;background:rgba(37,99,235,0.08);color:var(--brand);font-size:.8rem;margin-right:.4rem}
+
+/* avatar */
+.avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--brand),#7c3aed);display:inline-block;color:#fff;text-align:center;line-height:44px;font-weight:700}
+
+/* subtle metadata */
+.small-muted{color:var(--muted);font-size:.9rem}
+
+/* collapse support for static preview (Live Server) */
+.collapse{display:none}
+.collapse.show{display:block}
+
+/* navbar toggler */
+.navbar-toggler{border:none;background:transparent}
+.navbar-toggler-icon{display:inline-block;width:26px;height:18px;position:relative}
+.navbar-toggler-icon:before,.navbar-toggler-icon:after,.navbar-toggler-icon div{content:'';position:absolute;height:2px;background:#333;left:0;right:0}
+.navbar-toggler-icon:before{top:0}
+.navbar-toggler-icon div{top:8px}
+.navbar-toggler-icon:after{bottom:0}
+
+/* responsive tweaks */
+@media(max-width:767px){
+	.container{padding:0 12px}
+	.card-body{padding:.8rem}
+}
